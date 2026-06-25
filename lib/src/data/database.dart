@@ -1,8 +1,7 @@
 import 'dart:convert';
 
 import 'package:drift/drift.dart';
-import 'package:drift/native.dart';
-import 'package:drift_flutter/drift_flutter.dart';
+import 'database_connection.dart';
 
 part 'database.g.dart';
 
@@ -221,13 +220,11 @@ class LocalAttachments extends Table {
   ],
 )
 class AimLocalDatabase extends _$AimLocalDatabase {
-  AimLocalDatabase() : super(_openConnection());
+  AimLocalDatabase() : super(openDatabase());
 
   /// Test constructor that uses an in-memory database.
   factory AimLocalDatabase.test() {
-    return AimLocalDatabase._internal(
-      DatabaseConnection(NativeDatabase.memory()),
-    );
+    return AimLocalDatabase._internal(openTestDatabase());
   }
 
   AimLocalDatabase._internal(super.executor);
@@ -257,9 +254,3 @@ class AimLocalDatabase extends _$AimLocalDatabase {
   );
 }
 
-QueryExecutor _openConnection() {
-  return driftDatabase(
-    name: 'aim_desktop_cache',
-    native: const DriftNativeOptions(shareAcrossIsolates: true),
-  );
-}
